@@ -1,6 +1,16 @@
-# Awesome-Message-Queuing-Service
+<p align="center">
+  <img src="./assets/banner.svg" alt="Awesome Message Queuing Service Banner" width="100%" />
+</p>
 
-## Top Message Queuing Service Ecosystem
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
+</p>
+
+# 📬 Awesome-Message-Queuing-Service
+
+## 🚀 Top Message Queuing Service Ecosystem
 
 
 
@@ -40,87 +50,55 @@ Contributions welcome! Open a PR to add/update entries. Keep descriptions factua
 
 
 
-## SaaS/Hosted Platforms
+## 📊 Sector Overview & Market Dynamics
+
+The global message queuing and event streaming software market is estimated at **$4B–$6B+ annually** (growing ~15–20% CAGR) as cloud-native microservices, AI pipelines, and real-time analytics drive asynchronous architectures. The sector is **moderately fragmented**: hyperscalers (AWS SQS, Google Cloud Pub/Sub, Azure Service Bus) dominate cloud-native managed queuing, while open-source and specialized vendors (Kafka/Confluent, RabbitMQ, NATS, Redis) compete across high-throughput streaming, edge messaging, and multi-protocol enterprise workloads rather than a single winner-take-all monopoly.
+
+## ☁️ SaaS/Hosted Platforms
+
+| Product | Description | Pricing (Starting Tier) | Free Tier / Trial Limit | Company Size (Revenue / Valuation) |
+| :--- | :--- | :--- | :--- | :--- |
+| **[Amazon SQS](https://aws.amazon.com/sqs/)** | Fully managed message queuing (Standard & FIFO queues) for decoupling distributed systems with dead-letter queues and visibility timeouts. | **$0.40 per 1M requests** (Standard) / **$0.50 per 1M requests** (FIFO), billed in 64 KB payload chunks. | **Always Free:** 1M requests/month (Standard & FIFO combined). | **Amazon:** ~$638B+ annual revenue (~$2.3T+ market cap) |
+| **[Google Cloud Pub/Sub](https://cloud.google.com/pubsub)** | Asynchronous publish/subscribe messaging with topics, subscriptions, schema governance, and at-least-once delivery. | **$40 per TiB** (~$0.039/GiB) for standard message delivery throughput; **$50 per TiB** for BigQuery subscriptions. | **Always Free:** First 10 GiB of message delivery throughput/month; first 24 hours of message storage free. | **Alphabet (Google):** ~$350B+ annual revenue (~$2.1T+ market cap) |
+| **[Azure Service Bus](https://azure.microsoft.com/en-us/products/service-bus)** | Reliable enterprise message queuing (FIFO) and durable pub/sub topics with subscription filters. | **Basic:** ~$0.05 per 1M operations (queues only). **Standard:** ~$10/month base + tiered operations (~$0.20–$0.80/1M). **Premium:** ~$0.93/MU-hour (~$677/mo). | **30-day Free Trial:** $200 Azure credit for new accounts (no permanent always-free tier). | **Microsoft:** ~$245B+ annual revenue (~$3.0T+ market cap) |
+| **[Oracle Transactional Event Queues (TxEventQ)](https://www.oracle.com/database/)** | High-performance, in-memory queuing and streaming embedded in Oracle Database with transactional guarantees and Kafka-compatible APIs. | **Included at $0 extra cost** with Oracle Database / OCI Autonomous Database (no separate broker license). | **Always Free:** Up to 2 Always Free Autonomous Databases on OCI; **30-day Free Trial** with $300 cloud credits. | **Oracle:** ~$53B+ annual revenue (~$450B+ market cap) |
+| **[Confluent Cloud](https://www.confluent.io/)** | Managed Apache Kafka as a cloud service with Infinite Storage, elastic scaling, Kafka Connect, Schema Registry, and ksqlDB. | **Basic:** Pay-as-you-go hourly consumption; **Standard:** starts ~$0.75/eCKU-hour (~$1,000–$3,000/mo); **Enterprise:** ~$1.75–$2.25+/eCKU-hour. | **30-day Free Trial:** $400 in free credits (whichever expires first: 30 days or $400). | **Confluent (IBM):** $1.17B annual revenue (FY25) / ~$11.1B acquisition valuation |
+| **[Upstash QStash](https://upstash.com/qstash)** | Serverless HTTP-based message queue with built-in exponential backoff retries and Dead Letter Queue (DLQ). | **$1 per 100,000 messages** (pay-as-you-go, $0 monthly base fee). | **Always Free:** Up to 1,000 messages/day. | **Upstash:** >$1M ARR (2024); $11.9M total funding (Series A) |
+| **[IronMQ](https://www.iron.io/)** | Cloud-native HTTP/JSON message queue with push/pull queues and OAuth authentication. | **Entry:** $399/month (100M API requests/mo, 128 KB max); **Standard:** $799/mo; **Premium:** $1,249/mo. | **Always Free (Basic):** 100K API requests/month (64 KB max); **14-day Free Trial:** 10M API requests & unlimited queues. | **Iron.io (Xenon Ventures):** Private (undisclosed revenue); ~$16.6M–$17.4M funding prior to 2017 acquisition |
 
 
 
-- **[Amazon SQS](https://aws.amazon.com/sqs/)**  
+## 🛠️ Open-Source GitHub Projects
 
-  **Fully managed message queuing**—secure, durable, and available hosted queues for decoupling distributed systems . **Delivery guarantees**: Standard queues support **at-least-once delivery**; FIFO queues support **exactly-once processing** and high-throughput mode . **Message lifecycle**: producers send messages; consumers poll (pull-based), with a **visibility timeout** preventing duplicate processing while a message is in flight; consumers delete messages after processing . **Retention**: default 4 days, configurable from **60 seconds to 14 days** . **Scaling**: processes each buffered request independently, scaling transparently to handle load spikes . **Best for**: AWS-native teams wanting a managed queue with dead-letter queues, cost allocation tags, and no infrastructure to operate.
+- **[Redis Streams](https://github.com/redis/redis)** [![GitHub stars](https://img.shields.io/github/stars/redis/redis?style=social&color=white)](https://github.com/redis/redis/stargazers)  
+  **Append-only task queues with consumer groups**—durable and coordinated, unlike pub/sub. **Core commands**: `XADD` to add tasks, `XREADGROUP` to pull tasks in workers, `XACK` to mark complete. **Crash recovery**: unprocessed tasks stay in the **pending list** and are automatically reassigned when a service restarts. **Critical caveats**: memory management is your responsibility—tasks stay in memory until explicitly trimmed. **Best for**: AI backend teams queuing inference requests and multi-step pipelines needing retry.
 
+- **[Apache Kafka](https://github.com/apache/kafka)** [![GitHub stars](https://img.shields.io/github/stars/apache/kafka?style=social&color=white)](https://github.com/apache/kafka/stargazers)  
+  **Open-source distributed event streaming platform**—handles large volumes of real-time data. **Core model**: **topics** as partitioned, replayable logs; **producers** write, **consumers** read; **Kafka Connect** for integrations. **Best for**: teams needing high-throughput, replayable event streaming—accepting operational complexity or managed-service cost.
 
+- **[NSQ](https://github.com/nsqio/nsq)** [![GitHub stars](https://img.shields.io/github/stars/nsqio/nsq?style=social&color=white)](https://github.com/nsqio/nsq/stargazers)  
+  **Realtime distributed messaging platform** designed to operate at scale, handling billions of messages per day. **Architecture**: decentralized topology with no single point of failure (`nsqd`, `nsqlookupd`), automatic service discovery, and built-in HTTP/TCP protocols. **Best for**: teams wanting a simple, horizontally scalable, ops-friendly distributed queue in Go.
 
-- **[Google Cloud Pub/Sub](https://cloud.google.com/pubsub)**  
+- **[NATS](https://github.com/nats-io/nats-server)** [![GitHub stars](https://img.shields.io/github/stars/nats-io/nats-server?style=social&color=white)](https://github.com/nats-io/nats-server/stargazers)  
+  **Simple, secure, production-proven messaging for modern distributed systems**—lightweight, resilient, extremely performant. **Multi-modal**: **request/reply**, **pub/sub**, and **load-balanced queues** in one system with JetStream persistence. **Security**: Operators → Accounts → Users hierarchy with NKeys (Ed25519) and signed JWTs. **Best for**: cloud-native, edge, and IoT teams wanting lightweight, self-healing messaging.
 
-  **Asynchronous publish/subscribe messaging**—senders decoupled from receivers . **Core components**: **Topics** (named message feeds), **Subscriptions** (interest in receiving messages), **Schemas** (govern message data format), **Publishers**, and **Subscribers** . **Message lifecycle**: publisher sends message → written to storage → delivered to all attached subscriptions → subscriber acknowledges → deleted once all subscriptions acknowledge . **Ack deadline**: configurable time for subscriber to acknowledge; after deadline, message is available for redelivery . **Message states**: acknowledged (acked), unacknowledged (unacked, may be delivered more than once), and negatively acknowledged (nacked—redelivered immediately) . **Best for**: GCP-native teams wanting global pub/sub with at-least-once delivery and schema governance.
+- **[Apache Pulsar](https://github.com/apache/pulsar)** [![GitHub stars](https://img.shields.io/github/stars/apache/pulsar?style=social&color=white)](https://github.com/apache/pulsar/stargazers)  
+  **Cloud-native, distributed messaging and streaming platform** with separated compute (brokers) and storage (Apache BookKeeper). **Features**: native multi-tenancy, geo-replication, tiered storage, and unified queuing + streaming semantics. **Best for**: large enterprises needing multi-tenant, geo-replicated messaging and streaming.
 
+- **[RabbitMQ](https://github.com/rabbitmq/rabbitmq-server)** [![GitHub stars](https://img.shields.io/github/stars/rabbitmq/rabbitmq-server?style=social&color=white)](https://github.com/rabbitmq/rabbitmq-server/stargazers)  
+  **Open-source message broker implementing AMQP**—accepts, stores, and forwards messages. **Core model**: producers send messages to **exchanges**; **queues** buffer messages; consumers receive from queues. **Protocols**: AMQP 0-9-1 and **AMQP 1.0** (RabbitMQ 4.0+). **Best for**: teams wanting a proven, multi-protocol broker with flexible routing.
 
+- **[Redpanda](https://github.com/redpanda-data/redpanda)** [![GitHub stars](https://img.shields.io/github/stars/redpanda-data/redpanda?style=social&color=white)](https://github.com/redpanda-data/redpanda/stargazers)  
+  **Kafka-API-compatible streaming data platform** written in C++ with no JVM or ZooKeeper dependencies. **Performance**: engineered for low tail-latency and high throughput on modern NVMe hardware. **Best for**: teams wanting Kafka compatibility with simpler single-binary operations and lower latency.
 
-- **[Azure Service Bus](https://azure.microsoft.com/en-us/products/service-bus)**  
+- **[BullMQ](https://github.com/taskforcesh/bullmq)** [![GitHub stars](https://img.shields.io/github/stars/taskforcesh/bullmq?style=social&color=white)](https://github.com/taskforcesh/bullmq/stargazers)  
+  **Fast, reliable Node.js/TypeScript message queue and batch processing** backed by Redis. **Features**: delayed jobs, rate limiting, parent/child job flows, retries with backoff, and sandboxed processors. **Best for**: TypeScript/Node.js applications needing background job queues and workflow orchestration.
 
-  **Reliable message queuing and durable publish/subscribe messaging** . **Queues**: **point-to-point** communication—FIFO delivery to competing consumers, with temporal decoupling, load leveling, and loose coupling . **Topics and subscriptions**: **publish/subscribe** pattern—each published message is available to every subscription; subscriptions act as virtual queues receiving copies . **Subscription filters**: rules with filter conditions select which messages a subscription receives; default rule is `true` (all messages) . **Best for**: Azure-native teams needing both queue and topic patterns with subscription filtering.
+- **[Apache ActiveMQ](https://github.com/apache/activemq)** [![GitHub stars](https://img.shields.io/github/stars/apache/activemq?style=social&color=white)](https://github.com/apache/activemq/stargazers)  
+  **Open-source multi-protocol broker** (JMS, AMQP, MQTT, STOMP). meshIQ 2026 benchmark found ActiveMQ led **batched and large-message workloads**—durable throughput above 34,000 messages/sec at batch size 1,000. **Best for**: teams needing JMS-centric messaging with strong batched throughput.
 
-
-
-- **[Oracle Transactional Event Queues (TxEventQ)](https://www.oracle.com/database/)**  
-
-  **High-performance, in-memory queuing and streaming embedded in Oracle Database**—event-driven microservices with transactional guarantees without leaving the database . **Evolution**: Oracle Advanced Queuing (AQ) introduced in late 1990s; AQ Sharded Queues in 12.2; rebranded as **TxEventQ in Oracle Database 21c**; Oracle 23ai added **Kafka-compatible APIs**, RAC-aware partitioning, and multi-cloud integration . **Performance**: classic AQ handles ~2,500 messages/sec on a single node (~2M/day); TxEventQ for higher throughput with partitioned queues, message ordering per producer/event stream, and exactly-once delivery . **Kafka compatibility**: Kafka Java Client API and Kafka JMS Connector support . **No extra cost**: built into Oracle Database—no additional licensing . **Best for**: Oracle-centric enterprises wanting transactional messaging without deploying a separate broker.
-
-
-
-- **[Confluent Cloud](https://www.confluent.io/)**  
-
-  **Kafka as a cloud service**—no installing, upgrading, or patching Kafka server components . **Cloud-native design**: **Infinite Storage**, elastic scaling, and uptime guarantee . **Confluent-specific features**: non-Java client libraries, proxies for Kafka producers/consumers, monitoring/observability tools, browser-based UI, enterprise-grade security and data governance . **Server processes**: brokers, topics, **Kafka Connect**, **Schema Registry**, and **ksqlDB** . **Best for**: teams wanting Kafka without operational ownership—accepting managed-service pricing.
-
-
-
-- **[Upstash QStash](https://upstash.com/qstash)**  
-
-  **Serverless message queue with built-in retry mechanisms**—works with any HTTP endpoint . **Automatic retry**: exponential backoff—by default 3 attempts, configurable for critical tasks; understands HTTP status codes to distinguish temporary from permanent failures . **Dead Letter Queue (DLQ)**: failed requests land in DLQ for manual inspection and one-click replay . **No infrastructure**: fully serverless—no brokers to manage . **Use cases**: wrapping third-party API calls (OpenAI, email, payments) so failed requests are queued and retried automatically . **Best for**: serverless and Jamstack teams wanting HTTP-based queuing with automatic retries and no broker infrastructure.
-
-
-
-- **[IronMQ](https://www.iron.io/)**  
-
-  **Elastic message queue built for the cloud**—easy to use, runs on cloud infrastructure, with reliable delivery and cloud-optimized performance . **Protocol**: **HTTP with JSON payloads and OAuth authentication**—standards familiar to cloud developers . **Push and pull queues**: can toggle queue type by sending `push_type: pull`; messages on a push queue at the time of change remain on the queue . **Client libraries**: common languages plus frameworks like Celery, Yii, Laravel, DelayedJob . **Positioning**: IronMQ argues self-managed queues are hard to make highly scalable and reliable—requiring multiple instances across zones/regions and redundancy at every layer . **Best for**: teams wanting HTTP/JSON-based cloud queuing without AMQP or broker operations.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[RabbitMQ](https://github.com/rabbitmq/rabbitmq-server)**  
-
-  **Open-source message broker implementing AMQP**—accepts, stores, and forwards messages . **Core model**: **producers** send messages to **exchanges**; **queues** buffer messages; **consumers** receive from queues . **Routing**: exchanges route messages to queues whose **binding patterns** match the message's **routing key**—enabling flexible pub/sub, topic, and direct routing . **Protocols**: AMQP 0-9-1 and **AMQP 1.0** (RabbitMQ 4.0+) over port 5672 . **Performance**: meshIQ 2026 benchmark found RabbitMQ led **low-concurrency point-to-point** and **AMQP 1.0 batch-equals-one** tests; native request-reply latency ~1.23ms at 1KB . **Best for**: teams wanting a proven, multi-protocol broker with flexible routing—accepting operational ownership.
-
-
-
-- **[Apache Kafka](https://github.com/apache/kafka)**  
-
-  **Open-source distributed event streaming platform**—handles large volumes of real-time data . **Core model**: **topics** as partitioned, replayable logs; **producers** write, **consumers** read; **Kafka Connect** for integrations . **Use cases**: real-time streaming applications, event-driven microservices, data pipelines . **Confluent relationship**: Confluent was founded by Kafka's creators; Confluent Platform is a specialized Kafka distribution with additional features, while Confluent Cloud is managed Kafka . **Best for**: teams needing high-throughput, replayable event streaming—accepting operational complexity or managed-service cost.
-
-
-
-- **[NATS](https://github.com/nats-io/nats-server)**  
-
-  **Simple, secure, production-proven messaging for modern distributed systems**—lightweight, resilient, extremely performant . **Multi-modal**: **request/reply**, **pub/sub**, and **load-balanced queues** in one system . **Subject-based routing**—not IP-based; message-based, not packet/byte streams . **Security**: **Operators → Accounts → Users** hierarchy with NKeys (Ed25519) and signed JWTs—decentralized, multi-tenant security . **Self-healing**: client/server connections reconnect automatically; auto-discovery exchanges topology; rolling upgrades and scaling with zero downtime . **Leaf nodes**: hub-and-spoke topologies bridging separate security domains—IoT, mobile, POS, edge . **Best for**: cloud-native, edge, and IoT teams wanting lightweight, secure, self-healing messaging.
-
-
-
-- **[Redis Streams](https://redis.io/docs/data-types/streams/)**  
-
-  **Append-only task queues with consumer groups**—durable and coordinated, unlike pub/sub . **Core commands**: `XADD` to add tasks, `XREADGROUP` to pull tasks in workers, `XACK` to mark complete . **Crash recovery**: unprocessed tasks stay in the **pending list** and are automatically reassigned when a service restarts—tasks survive crashes . **Processing history**: query what happened, replay processing for debugging, let new services catch up . **Critical caveats**: **memory management is your responsibility**—tasks stay in memory until explicitly trimmed; higher latency than pub/sub due to persistence and ack tracking; tasks don't auto-expire . **Best for**: AI backend teams queuing inference requests, multi-step pipelines, and long-running operations needing retry—accepting memory management responsibility.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **Apache ActiveMQ** — Open-source multi-protocol broker (JMS, AMQP, MQTT, STOMP). meshIQ 2026 benchmark found ActiveMQ led **batched and large-message workloads**—durable throughput above 34,000 messages/sec at batch size 1,000; lowest request-reply latency in the 100KB test . **Best for**: teams needing JMS-centric messaging with strong batched throughput.
-
-- **Apache Artemis** — Open-source multi-protocol broker (JMS, AMQP, STOMP, MQTT). meshIQ 2026 benchmark found Artemis led **several durable workloads**—especially high-concurrency tests; in one 1KB high-concurrency JMS test at batch size 1, Artemis delivered nearly **14× the throughput of ActiveMQ**; also led durable pub/sub fan-out and large-message high-batch scenarios . **Best for**: teams needing high-concurrency durable messaging and pub/sub fan-out.
+- **[Apache Artemis](https://github.com/apache/activemq-artemis)** [![GitHub stars](https://img.shields.io/github/stars/apache/activemq-artemis?style=social&color=white)](https://github.com/apache/activemq-artemis/stargazers)  
+  **High-performance, non-blocking multi-protocol broker** (JMS, AMQP, STOMP, MQTT). meshIQ 2026 benchmark found Artemis led **high-concurrency durable workloads** and durable pub/sub fan-out. **Best for**: teams needing high-concurrency durable messaging and pub/sub fan-out.
 
 
 
@@ -128,7 +106,7 @@ Contributions welcome! Open a PR to add/update entries. Keep descriptions factua
 
 
 
-## How to Contribute
+## 🤝 How to Contribute
 
 
 
@@ -146,7 +124,7 @@ Star the repo if you find it useful!
 
 
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 
 
@@ -162,9 +140,19 @@ Star the repo if you find it useful!
 
 
 
+## ⭐ Star History
+
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Message-Queuing-Service&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Message-Queuing-Service&type=date&legend=top-left)
+
+## 💖 Support
+
+Thank you for exploring **Awesome-Message-Queuing-Service**! 🙏 If you found this curated list helpful:
+- ⭐ **Star** this repository to help others discover it
+- 🍴 **Fork** and contribute your favorite message queuing tools
+- 📢 **Share** it with your team and engineering community
+- ☕ **[Buy me a coffee / Sponsor on GitHub](https://github.com/sponsors/ishandutta2007)** to support ongoing maintenance and research!
+
 ---
-
-
 
 **Made for platform engineers, backend developers, and architects evaluating message queuing and event streaming infrastructure.**  
 
