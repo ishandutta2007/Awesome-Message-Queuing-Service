@@ -70,34 +70,34 @@ The global message queuing and event streaming software market is estimated at *
 
 ## 🛠️ Open-Source GitHub Projects
 
-- **[Redis Streams](https://github.com/redis/redis)** [![GitHub stars](https://img.shields.io/github/stars/redis/redis?style=social&color=white)](https://github.com/redis/redis/stargazers)  
+- **[Redis Streams](https://github.com/redis/redis)** [![GitHub_Stars](https://img.shields.io/github/stars/redis/redis?style=social&color=white)](https://github.com/redis/redis/stargazers)  
   **Append-only task queues with consumer groups**—durable and coordinated, unlike pub/sub. **Core commands**: `XADD` to add tasks, `XREADGROUP` to pull tasks in workers, `XACK` to mark complete. **Crash recovery**: unprocessed tasks stay in the **pending list** and are automatically reassigned when a service restarts. **Critical caveats**: memory management is your responsibility—tasks stay in memory until explicitly trimmed. **Best for**: AI backend teams queuing inference requests and multi-step pipelines needing retry.
 
-- **[Apache Kafka](https://github.com/apache/kafka)** [![GitHub stars](https://img.shields.io/github/stars/apache/kafka?style=social&color=white)](https://github.com/apache/kafka/stargazers)  
+- **[Apache Kafka](https://github.com/apache/kafka)** [![GitHub_Stars](https://img.shields.io/github/stars/apache/kafka?style=social&color=white)](https://github.com/apache/kafka/stargazers)  
   **Open-source distributed event streaming platform**—handles large volumes of real-time data. **Core model**: **topics** as partitioned, replayable logs; **producers** write, **consumers** read; **Kafka Connect** for integrations. **Best for**: teams needing high-throughput, replayable event streaming—accepting operational complexity or managed-service cost.
 
-- **[NSQ](https://github.com/nsqio/nsq)** [![GitHub stars](https://img.shields.io/github/stars/nsqio/nsq?style=social&color=white)](https://github.com/nsqio/nsq/stargazers)  
+- **[NSQ](https://github.com/nsqio/nsq)** [![GitHub_Stars](https://img.shields.io/github/stars/nsqio/nsq?style=social&color=white)](https://github.com/nsqio/nsq/stargazers)  
   **Realtime distributed messaging platform** designed to operate at scale, handling billions of messages per day. **Architecture**: decentralized topology with no single point of failure (`nsqd`, `nsqlookupd`), automatic service discovery, and built-in HTTP/TCP protocols. **Best for**: teams wanting a simple, horizontally scalable, ops-friendly distributed queue in Go.
 
-- **[NATS](https://github.com/nats-io/nats-server)** [![GitHub stars](https://img.shields.io/github/stars/nats-io/nats-server?style=social&color=white)](https://github.com/nats-io/nats-server/stargazers)  
+- **[NATS](https://github.com/nats-io/nats-server)** [![GitHub_Stars](https://img.shields.io/github/stars/nats-io/nats-server?style=social&color=white)](https://github.com/nats-io/nats-server/stargazers)  
   **Simple, secure, production-proven messaging for modern distributed systems**—lightweight, resilient, extremely performant. **Multi-modal**: **request/reply**, **pub/sub**, and **load-balanced queues** in one system with JetStream persistence. **Security**: Operators → Accounts → Users hierarchy with NKeys (Ed25519) and signed JWTs. **Best for**: cloud-native, edge, and IoT teams wanting lightweight, self-healing messaging.
 
-- **[Apache Pulsar](https://github.com/apache/pulsar)** [![GitHub stars](https://img.shields.io/github/stars/apache/pulsar?style=social&color=white)](https://github.com/apache/pulsar/stargazers)  
+- **[Apache Pulsar](https://github.com/apache/pulsar)** [![GitHub_Stars](https://img.shields.io/github/stars/apache/pulsar?style=social&color=white)](https://github.com/apache/pulsar/stargazers)  
   **Cloud-native, distributed messaging and streaming platform** with separated compute (brokers) and storage (Apache BookKeeper). **Features**: native multi-tenancy, geo-replication, tiered storage, and unified queuing + streaming semantics. **Best for**: large enterprises needing multi-tenant, geo-replicated messaging and streaming.
 
-- **[RabbitMQ](https://github.com/rabbitmq/rabbitmq-server)** [![GitHub stars](https://img.shields.io/github/stars/rabbitmq/rabbitmq-server?style=social&color=white)](https://github.com/rabbitmq/rabbitmq-server/stargazers)  
+- **[RabbitMQ](https://github.com/rabbitmq/rabbitmq-server)** [![GitHub_Stars](https://img.shields.io/github/stars/rabbitmq/rabbitmq-server?style=social&color=white)](https://github.com/rabbitmq/rabbitmq-server/stargazers)  
   **Open-source message broker implementing AMQP**—accepts, stores, and forwards messages. **Core model**: producers send messages to **exchanges**; **queues** buffer messages; consumers receive from queues. **Protocols**: AMQP 0-9-1 and **AMQP 1.0** (RabbitMQ 4.0+). **Best for**: teams wanting a proven, multi-protocol broker with flexible routing.
 
-- **[Redpanda](https://github.com/redpanda-data/redpanda)** [![GitHub stars](https://img.shields.io/github/stars/redpanda-data/redpanda?style=social&color=white)](https://github.com/redpanda-data/redpanda/stargazers)  
+- **[Redpanda](https://github.com/redpanda-data/redpanda)** [![GitHub_Stars](https://img.shields.io/github/stars/redpanda-data/redpanda?style=social&color=white)](https://github.com/redpanda-data/redpanda/stargazers)  
   **Kafka-API-compatible streaming data platform** written in C++ with no JVM or ZooKeeper dependencies. **Performance**: engineered for low tail-latency and high throughput on modern NVMe hardware. **Best for**: teams wanting Kafka compatibility with simpler single-binary operations and lower latency.
 
-- **[BullMQ](https://github.com/taskforcesh/bullmq)** [![GitHub stars](https://img.shields.io/github/stars/taskforcesh/bullmq?style=social&color=white)](https://github.com/taskforcesh/bullmq/stargazers)  
+- **[BullMQ](https://github.com/taskforcesh/bullmq)** [![GitHub_Stars](https://img.shields.io/github/stars/taskforcesh/bullmq?style=social&color=white)](https://github.com/taskforcesh/bullmq/stargazers)  
   **Fast, reliable Node.js/TypeScript message queue and batch processing** backed by Redis. **Features**: delayed jobs, rate limiting, parent/child job flows, retries with backoff, and sandboxed processors. **Best for**: TypeScript/Node.js applications needing background job queues and workflow orchestration.
 
-- **[Apache ActiveMQ](https://github.com/apache/activemq)** [![GitHub stars](https://img.shields.io/github/stars/apache/activemq?style=social&color=white)](https://github.com/apache/activemq/stargazers)  
+- **[Apache ActiveMQ](https://github.com/apache/activemq)** [![GitHub_Stars](https://img.shields.io/github/stars/apache/activemq?style=social&color=white)](https://github.com/apache/activemq/stargazers)  
   **Open-source multi-protocol broker** (JMS, AMQP, MQTT, STOMP). meshIQ 2026 benchmark found ActiveMQ led **batched and large-message workloads**—durable throughput above 34,000 messages/sec at batch size 1,000. **Best for**: teams needing JMS-centric messaging with strong batched throughput.
 
-- **[Apache Artemis](https://github.com/apache/activemq-artemis)** [![GitHub stars](https://img.shields.io/github/stars/apache/activemq-artemis?style=social&color=white)](https://github.com/apache/activemq-artemis/stargazers)  
+- **[Apache Artemis](https://github.com/apache/activemq-artemis)** [![GitHub_Stars](https://img.shields.io/github/stars/apache/activemq-artemis?style=social&color=white)](https://github.com/apache/activemq-artemis/stargazers)  
   **High-performance, non-blocking multi-protocol broker** (JMS, AMQP, STOMP, MQTT). meshIQ 2026 benchmark found Artemis led **high-concurrency durable workloads** and durable pub/sub fan-out. **Best for**: teams needing high-concurrency durable messaging and pub/sub fan-out.
 
 
